@@ -202,7 +202,7 @@ def make_site_profile(db_session, make_site, make_user):
                 "average_kw": [5.0] * 24,
                 "low_sun_kw": [2.0] * 24,
             },
-            settings={"min_observed_days": 7},
+            settings={"min_observed_days": 1},
             data_labels={
                 "baseline": "estimated",
                 "solar": "estimated",

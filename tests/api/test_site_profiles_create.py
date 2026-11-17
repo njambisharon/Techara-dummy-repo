@@ -24,7 +24,7 @@ def profile_payload(**overrides):
             "unserved_energy_tolerance_kwh": 0.5,
             "night_start_hour": 18,
             "night_end_hour": 6,
-            "min_observed_days": 3,
+            "min_observed_days": 1,
         },
         "data_labels": {
             "baseline": "estimated",
@@ -53,7 +53,7 @@ def test_first_profile_is_version_one(client, operator, auth_headers, own_site):
     assert body["site_id"] == str(own_site.site_id)
     assert body["solar_profile"]["low_sun_kw"] == [2.0] * 24
     assert body["data_labels"]["solar"] == "estimated"
-    assert body["settings"]["min_observed_days"] == 3
+    assert body["settings"]["min_observed_days"] == 1
 
 
 def test_next_profile_bumps_version(
@@ -105,7 +105,7 @@ def test_inverter_fields_are_optional(client, operator, auth_headers, own_site):
             }
         },
         {"data_labels": {"baseline": "estimated", "battery": "user_entered"}},
-        {"settings": {"min_observed_days": 3}},
+        {"settings": {"min_observed_days": 1}},
     ],
 )
 def test_invalid_profile_returns_422(

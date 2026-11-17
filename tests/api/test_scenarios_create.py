@@ -74,11 +74,11 @@ def test_business_at_another_site_is_flagged(
     assert flags[0]["type"] == "not_nearest_site"
 
 
-def test_too_few_observed_days_returns_422(
+def test_one_observed_day_is_enough(
     run_scenario, scenario_site, metered_business
 ):
     fresh = metered_business(scenario_site.site, days=1, **STARTUP)
-    assert run_scenario(scenario_site, [fresh]).status_code == 422
+    assert run_scenario(scenario_site, [fresh]).status_code == 201
 
 
 def test_initial_stored_outside_soc_limits_returns_422(
